@@ -1,4 +1,4 @@
-import { buildIndex, COLOR_HEX } from './parse.js?v=3';
+import { buildIndex, COLOR_HEX } from './parse.js?v=4';
 
 const $ = id => document.getElementById(id);
 const plan = $('plan'), liste = $('liste'), statut = $('statut');
@@ -93,6 +93,7 @@ async function demarrer() {
   // Liste publiée chaque matin à 7h par GitHub (voir .github/workflows/maj.yml).
   const res = await fetch('data/videos.json', { cache: 'no-cache' });
   utiliser(await res.json());
+  afficherSecteur(1); // secteur 1 choisi d'office : montre qu'on peut toucher le plan
   // Restes de l'ancienne version (bouton et clé personnelle).
   localStorage.removeItem('topo-bastille.apiKey');
   localStorage.removeItem('topo-bastille.videos');
