@@ -16,8 +16,6 @@
 <body>
 <header class="barre">
   <h1>Topo Bastille</h1>
-  <button id="btn-maj" class="btn" type="button">↻ Mettre à jour</button>
-  <button id="btn-reglages" class="btn icone" type="button" aria-label="Réglages">⚙</button>
 </header>
 
 <main>
@@ -36,19 +34,6 @@
   </div>
   <div class="cadre-video"><iframe id="video" title="Démo du bloc" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
   <a id="lien-youtube" class="btn lien-youtube" target="_blank" rel="noopener">Ouvrir sur YouTube</a>
-</dialog>
-
-<dialog id="reglages" class="reglages">
-  <form method="dialog">
-    <h2>Réglages</h2>
-    <label for="cle">Clé YouTube</label>
-    <input id="cle" type="text" autocomplete="off" spellcheck="false" placeholder="AIza…">
-    <p class="aide">La clé reste sur ce téléphone. Pour la créer : console.cloud.google.com → nouveau projet → activer « YouTube Data API v3 » → Identifiants → Créer une clé API.</p>
-    <div class="actions">
-      <button class="btn" value="annuler" type="submit">Annuler</button>
-      <button class="btn principal" value="ok" type="submit">Enregistrer</button>
-    </div>
-  </form>
 </dialog>
 
 <script type="module" src="js/app.js"></script>

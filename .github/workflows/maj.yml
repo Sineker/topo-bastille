@@ -1,0 +1,49 @@
+name: Mise à jour des démos
+
+on:
+  schedule:
+    # 7h à Paris : 6h UTC en hiver, 5h UTC en été. Les deux sont prévus,
+    # l'étape « Heure de Paris » ne garde que le bon.
+    - cron: '0 6 * * *'
+    - cron: '0 5 * * *'
+  workflow_dispatch: # bouton « Run workflow » pour une mise à jour immédiate
+
+permissions:
+  contents: write
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Heure de Paris
+        id: heure
+        run: |
+          offset=$(TZ=Europe/Paris date +%z)   # +0100 en hiver, +0200 en été
+          if [ "${{ github.event_name }}" != "schedule" ] \
+             || { [ "${{ github.event.schedule }}" = "0 6 * * *" ] && [ "$offset" = "+0100" ]; } \
+             || { [ "${{ github.event.schedule }}" = "0 5 * * *" ] && [ "$offset" = "+0200" ]; }; then
+            echo "lancer=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.heure.outputs.lancer == 'oui'
+
+      - uses: actions/setup-node@v4
+        if: steps.heure.outputs.lancer == 'oui'
+        with:
+          node-version: 22
+
+      - name: Relire la playlist
+        if: steps.heure.outputs.lancer == 'oui'
+        env:
+          YT_KEY: ${{ secrets.YT_KEY }}
+        run: node scripts/maj.mjs
+
+      - name: Publier la liste
+        if: steps.heure.outputs.lancer == 'oui'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/videos.json
+          git commit -m "Liste des démos du $(TZ=Europe/Paris date +%d/%m/%Y)"
+          git push

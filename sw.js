@@ -1,8 +1,8 @@
 // Garde les fichiers du site pour l'ouverture sans réseau (pas les vidéos ni l'API).
-const CACHE = 'topo-bastille-v1';
+const CACHE = 'topo-bastille-v2';
 const FILES = [
-  './', 'index.html', 'css/app.css', 'js/app.js', 'js/parse.js', 'js/youtube.js', 'js/store.js',
-  'topo-bastille-v3.svg', 'data/seed.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
+  './', 'index.html', 'css/app.css', 'js/app.js', 'js/parse.js',
+  'topo-bastille-v3.svg', 'data/videos.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
 self.addEventListener('install', e => {

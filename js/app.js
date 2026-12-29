@@ -1,6 +1,4 @@
 import { buildIndex, COLOR_HEX } from './parse.js';
-import { fetchPlaylist } from './youtube.js';
-import { store } from './store.js';
 
 const $ = id => document.getElementById(id);
 const plan = $('plan'), liste = $('liste'), statut = $('statut');
@@ -77,36 +75,6 @@ function fermerVideo() {
 lecteur.addEventListener('close', () => { video.src = 'about:blank'; });
 $('btn-fermer').addEventListener('click', fermerVideo);
 
-async function mettreAJour() {
-  const bouton = $('btn-maj');
-  bouton.disabled = true;
-  afficherStatut('Mise à jour…');
-  try {
-    const videos = await fetchPlaylist(store.getKey());
-    utiliser(store.setVideos(videos));
-    afficherStatut(`À jour : ${videos.length} vidéos (${dateCourte(updatedAt)})`);
-  } catch (e) {
-    afficherStatut(e.message, true);
-    if (!store.getKey()) ouvrirReglages();
-  } finally {
-    bouton.disabled = false;
-  }
-}
-$('btn-maj').addEventListener('click', mettreAJour);
-
-const reglages = $('reglages');
-function ouvrirReglages() {
-  $('cle').value = store.getKey();
-  reglages.showModal();
-}
-$('btn-reglages').addEventListener('click', ouvrirReglages);
-reglages.addEventListener('close', () => {
-  if (reglages.returnValue === 'ok') {
-    store.setKey($('cle').value);
-    statutNormal();
-  }
-});
-
 async function chargerPlan() {
   const svg = await (await fetch('topo-bastille-v3.svg')).text();
   plan.innerHTML = svg;
@@ -122,8 +90,12 @@ async function chargerPlan() {
 
 async function demarrer() {
   await chargerPlan();
-  const saved = store.getVideos() ?? await (await fetch('data/seed.json')).json();
-  utiliser(saved);
+  // Liste publiée chaque matin à 7h par GitHub (voir .github/workflows/maj.yml).
+  const res = await fetch('data/videos.json', { cache: 'no-cache' });
+  utiliser(await res.json());
+  // Restes de l'ancienne version (bouton et clé personnelle).
+  localStorage.removeItem('topo-bastille.apiKey');
+  localStorage.removeItem('topo-bastille.videos');
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 

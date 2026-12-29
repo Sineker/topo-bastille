@@ -47,3 +47,7 @@ Toucher un secteur du plan pour voir immédiatement les démos YouTube des blocs
 ## Laissé au constructeur
 
 Mise en page exacte de la liste et du lecteur, animations, icône de l'application, en restant dans le style minimaliste du plan (aplats, couleurs du RECAP).
+
+## Changement du 29/12 : mise à jour automatique
+
+Le bouton « Mettre à jour » et la clé dans ⚙ sont retirés. La clé est un secret GitHub ; une tâche GitHub relit la playlist chaque jour à 7h (Paris) et publie `data/videos.json`, chargé par l'application à l'ouverture. Ainsi aucun utilisateur n'a de clé à créer.

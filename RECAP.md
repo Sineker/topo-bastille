@@ -11,9 +11,11 @@ Récap au 28/12/2026. Échanges en français.
 
 Plan V3 validé. **Application codée** (site web installable, voir `docs/2026-12-29-application-design.md` et `docs/2026-12-29-application-plan.md`) : plan cliquable, liste des titres YouTube tels quels dans l'ordre de la playlist, lecteur intégré + lien « Ouvrir sur YouTube », bouton « Mettre à jour » (API YouTube, clé saisie dans ⚙), liste de départ de 90 vidéos dans `data/seed.json`, fonctionne hors ligne. Tests : `node --test tests/*.test.js` (17 OK). Vérifié dans Chrome au format téléphone.
 
-**En ligne :** https://sineker.github.io/topo-bastille/ (code : github.com/Sineker/topo-bastille, compte GitHub « Sineker », outil `gh` installé et connecté sur le PC). Clé YouTube créée (projet Google Cloud « My First Project », restreinte à YouTube Data API v3), testée : « Mettre à jour » lit les 90 vidéos depuis le site en ligne. La clé n'est pas dans le code : elle se saisit dans ⚙ sur le téléphone.
+**En ligne :** https://sineker.github.io/topo-bastille/ (code : github.com/Sineker/topo-bastille, compte GitHub « Sineker », outil `gh` installé et connecté sur le PC). Clé YouTube créée (projet Google Cloud « My First Project », restreinte à YouTube Data API v3), rangée dans le secret GitHub `YT_KEY`, jamais dans le code.
 
-**Reste à faire :** essayer sur le vrai téléphone ; éventuellement limiter la clé au site `https://sineker.github.io/*`.
+**Mise à jour automatique (décision 29/12) :** plus de bouton ni de clé côté utilisateur. Chaque matin à 7h (Paris), la tâche GitHub `.github/workflows/maj.yml` lance `scripts/maj.mjs`, qui relit la playlist et publie `data/videos.json` ; l'application charge ce fichier à l'ouverture. Mise à jour immédiate possible : GitHub → Actions → « Mise à jour des démos » → Run workflow.
+
+**Reste à faire :** essayer sur le vrai téléphone ; ne pas limiter la clé à un site web (la tâche GitHub l'utilise depuis un serveur).
 
 La playlist officielle (`PLgQvES-eTzR9ESlULIwWVdGHEoHOYtkcy`) titre chaque Short `Secteur N Couleur [Bis]` ; la couleur n'indique pas la difficulté.
 
