@@ -1,5 +1,5 @@
 // Garde les fichiers du site pour l'ouverture sans réseau (pas les vidéos ni l'API).
-const CACHE = 'topo-bastille-v4';
+const CACHE = 'topo-bastille-v5';
 const FILES = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/parse.js',
   'topo-bastille-v3.svg', 'data/videos.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',

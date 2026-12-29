@@ -1,4 +1,4 @@
-import { buildIndex, COLOR_HEX } from './parse.js?v=4';
+import { buildIndex, COLOR_HEX, lineLabel } from './parse.js?v=5';
 
 const $ = id => document.getElementById(id);
 const plan = $('plan'), liste = $('liste'), statut = $('statut');
@@ -33,7 +33,7 @@ function ligne(entree) {
   const p = document.createElement('span');
   p.className = 'pastille';
   p.style.background = COLOR_HEX[entree.color] ?? '#5a5862';
-  b.append(p, document.createTextNode(entree.title));
+  b.append(p, document.createTextNode(lineLabel(entree)));
   b.addEventListener('click', () => ouvrirVideo(entree));
   return b;
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseTitle, buildIndex } from '../js/parse.js';
+import { parseTitle, buildIndex, lineLabel } from '../js/parse.js';
 
 test('titre simple', () => {
   assert.deepEqual(parseTitle('Secteur 8 Vert'), { sectors: [8], color: 'vert', bis: false });
@@ -74,4 +74,16 @@ test('doublon : garde la place de la première occurrence', () => {
 test('tous les secteurs existent, même vides', () => {
   const idx = buildIndex([]);
   for (let n = 1; n <= 15; n++) assert.deepEqual(idx.bySector[n], []);
+});
+
+test('date de la vidéo jointe à chaque ligne', () => {
+  const idx = buildIndex([v('a', 'Secteur 6 Violet', '2026-12-18T11:31:07Z')]);
+  assert.equal(idx.bySector[6][0].publishedAt, '2026-12-18T11:31:07Z');
+});
+
+test('libellé avec date au format français (heure de Paris)', () => {
+  assert.equal(lineLabel({ title: 'Secteur 6 Violet', publishedAt: '2026-12-18T11:31:07Z' }), 'Secteur 6 Violet - 18/12/2026');
+  // 23h30 UTC le 31/12 = 0h30 le 01/01 à Paris
+  assert.equal(lineLabel({ title: 'Secteur 1 Noir', publishedAt: '2026-12-31T23:30:00Z' }), 'Secteur 1 Noir - 01/01/2027');
+  assert.equal(lineLabel({ title: 'Secteur 1 Noir', publishedAt: '' }), 'Secteur 1 Noir');
 });

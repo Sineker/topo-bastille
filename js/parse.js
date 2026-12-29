@@ -52,8 +52,16 @@ export function buildIndex(videos) {
       continue;
     }
     for (const n of parsed.sectors) {
-      bySector[n].push({ videoId: video.videoId, title: String(video.title).trim(), color: parsed.color });
+      bySector[n].push({ videoId: video.videoId, title: String(video.title).trim(), color: parsed.color, publishedAt: video.publishedAt });
     }
   }
   return { bySector, unclassified };
+}
+
+const DATE_FR = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: '2-digit', year: 'numeric' });
+
+// « Secteur 6 Violet - 18/12/2026 » ; titre seul si la date manque.
+export function lineLabel({ title, publishedAt }) {
+  const d = publishedAt ? new Date(publishedAt) : null;
+  return d && !isNaN(d) ? `${title} - ${DATE_FR.format(d)}` : title;
 }
