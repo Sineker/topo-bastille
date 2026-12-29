@@ -7,9 +7,13 @@ Récap au 28/12/2026. Échanges en français.
 1. **Fait :** un plan 2D de la salle d'escalade Climbing District Bastille, dans l'esprit du topo de l'application Arkose.
 2. **À faire :** une application où l'on touche un secteur du plan pour voir les démos de blocs correspondantes, issues de la chaîne YouTube de Climbing District.
 
-## Où on en est
+## Où on en est (29/12/2026)
 
-Le plan minimaliste V3 est validé (« parfait »). L'application n'est pas commencée : ni technologie choisie, ni code, et la chaîne YouTube n'a pas encore été consultée.
+Plan V3 validé. **Application codée** (site web installable, voir `docs/2026-12-29-application-design.md` et `docs/2026-12-29-application-plan.md`) : plan cliquable, liste des titres YouTube tels quels dans l'ordre de la playlist, lecteur intégré + lien « Ouvrir sur YouTube », bouton « Mettre à jour » (API YouTube, clé saisie dans ⚙), liste de départ de 90 vidéos dans `data/seed.json`, fonctionne hors ligne. Tests : `node --test tests/*.test.js` (17 OK). Vérifié dans Chrome au format téléphone.
+
+**Reste à faire :** créer la clé YouTube, mettre en ligne sur GitHub Pages, essayer sur le vrai téléphone.
+
+La playlist officielle (`PLgQvES-eTzR9ESlULIwWVdGHEoHOYtkcy`) titre chaque Short `Secteur N Couleur [Bis]` ; la couleur n'indique pas la difficulté.
 
 ## Fichiers
 

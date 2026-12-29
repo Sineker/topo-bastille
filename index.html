@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Topo Bastille">
+<title>Topo Bastille</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="barre">
+  <h1>Topo Bastille</h1>
+  <button id="btn-maj" class="btn" type="button">↻ Mettre à jour</button>
+  <button id="btn-reglages" class="btn icone" type="button" aria-label="Réglages">⚙</button>
+</header>
+
+<main>
+  <div id="plan" class="plan" aria-label="Plan de la salle"></div>
+  <p id="statut" class="statut" role="status"></p>
+
+  <section id="liste" class="liste" aria-live="polite">
+    <p class="indice">Touche un secteur sur le plan.</p>
+  </section>
+</main>
+
+<dialog id="lecteur" class="lecteur">
+  <div class="lecteur-haut">
+    <span id="lecteur-titre"></span>
+    <button id="btn-fermer" class="btn icone" type="button" aria-label="Fermer">✕</button>
+  </div>
+  <div class="cadre-video"><iframe id="video" title="Démo du bloc" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <a id="lien-youtube" class="btn lien-youtube" target="_blank" rel="noopener">Ouvrir sur YouTube</a>
+</dialog>
+
+<dialog id="reglages" class="reglages">
+  <form method="dialog">
+    <h2>Réglages</h2>
+    <label for="cle">Clé YouTube</label>
+    <input id="cle" type="text" autocomplete="off" spellcheck="false" placeholder="AIza…">
+    <p class="aide">La clé reste sur ce téléphone. Pour la créer : console.cloud.google.com → nouveau projet → activer « YouTube Data API v3 » → Identifiants → Créer une clé API.</p>
+    <div class="actions">
+      <button class="btn" value="annuler" type="submit">Annuler</button>
+      <button class="btn principal" value="ok" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
