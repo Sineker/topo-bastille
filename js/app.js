@@ -1,4 +1,4 @@
-import { buildIndex, COLOR_HEX } from './parse.js';
+import { buildIndex, COLOR_HEX } from './parse.js?v=3';
 
 const $ = id => document.getElementById(id);
 const plan = $('plan'), liste = $('liste'), statut = $('statut');
@@ -96,7 +96,7 @@ async function demarrer() {
   // Restes de l'ancienne version (bouton et clé personnelle).
   localStorage.removeItem('topo-bastille.apiKey');
   localStorage.removeItem('topo-bastille.videos');
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 }
 
 demarrer().catch(e => afficherStatut(`Erreur au démarrage : ${e.message}`, true));

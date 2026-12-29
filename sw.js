@@ -1,5 +1,5 @@
 // Garde les fichiers du site pour l'ouverture sans réseau (pas les vidéos ni l'API).
-const CACHE = 'topo-bastille-v2';
+const CACHE = 'topo-bastille-v3';
 const FILES = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/parse.js',
   'topo-bastille-v3.svg', 'data/videos.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
@@ -19,8 +19,10 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // « no-cache » : toujours revérifier auprès du site, pour ne jamais mélanger
+  // une page récente avec un ancien programme gardé en mémoire.
   e.respondWith(
-    fetch(e.request)
+    fetch(new Request(e.request.url, { cache: 'no-cache' }))
       .then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));
